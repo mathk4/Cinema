@@ -2,7 +2,7 @@
 
 ## Como rodar
 
-1. **Crie o banco**: execute o seu `cinema.sql` no MySQL (ele recria o banco do zero).
+1. **Crie o banco**: execute o seu `docsDB/Criação do banco.sql` no MySQL (ele recria o banco do zero).
 2. **Instale as bibliotecas** (de preferência em um ambiente virtual):
    ```
    python -m venv venv
@@ -29,6 +29,7 @@
 | `app/static/` | `style.css` (visual) e `assentos.js` (mapa de cadeiras) |
 | `app/web.py` | Ferramentas comuns: montar página, avisos, formatação de datas e dinheiro |
 | `app/seguranca.py` | Hash de senha (bcrypt) |
+| `docsDB/..` | Possui a criação do banco de dados bem como o modelo conceitual e relacional |
 
 **Regra de ouro:** as rotas nunca escrevem SQL; elas chamam os DAOs.
 
