@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}{{ filme.nome }}{% endblock %}
+
+{% block conteudo %}
+  {# ---------- informacoes do filme ---------- #}
+  <section class="detalhe-filme">
+    <img src="{{ filme.capa }}" alt="Capa de {{ filme.nome }}" referrerpolicy="no-referrer">
+    <div>
+      <h1>{{ filme.nome }}</h1>
+      <p>
+        <span class="classificacao c-{{ filme.classificacao }}">{{ filme.classificacao }}</span>
+        · {{ filme.duracao|duracao }}
+        {% if filme.generos %}· {{ filme.generos }}{% endif %}
+      </p>
+      <p>{{ filme.descricao }}</p>
+    </div>
+  </section>
+
+  {# ---------- linha de dias e horarios ---------- #}
+  <h2>Sessões</h2>
+  {% if dias %}
+    <div class="linha-dias">
+      {% for d in dias %}
+        <a class="dia {% if d == dia %}ativo{% endif %}"
+           href="/filme/{{ filme.id_filme }}?dia={{ d.isoformat() }}">{{ d|dia_curto }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="horarios">
+      {% for s in sessoes %}
+        <a class="horario" href="/sessao/{{ s.id_sessao }}">
+          <strong>{{ s.data_hora|hora }}</strong>
+          <span>Sala {{ s.sala }}</span>
+          <span class="selo">{{ s.formato }}</span>
+          <span class="selo">{{ s.audio }}</span>
+          <small>{{ s.preco_base|dinheiro }}</small>
+        </a>
+      {% else %}
+        <p>Nenhum horário disponível neste dia.</p>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Este filme ainda não tem sessões marcadas.</p>
+  {% endif %}
+{% endblock %}

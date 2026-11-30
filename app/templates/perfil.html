@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Meu perfil{% endblock %}
+
+{% block conteudo %}
+  <h1>Meu perfil</h1>
+
+  {# ---------- atualizar dados ---------- #}
+  <form class="formulario" method="post" action="/perfil">
+    <label>Nome
+      <input type="text" name="nome" value="{{ cliente.nome }}" maxlength="100" required>
+    </label>
+    <label>E-mail
+      <input type="email" name="email" value="{{ cliente.email }}" maxlength="150" required>
+    </label>
+    <label>Telefone
+      <input type="text" name="telefone" value="{{ cliente.telefone or '' }}" maxlength="20">
+    </label>
+    <p><small>Data de nascimento: {{ cliente.nascimento|data_br }} (não pode ser alterada)</small></p>
+    <button type="submit">Salvar alterações</button>
+  </form>
+
+  {# ---------- ingressos comprados ---------- #}
+  <h2>Meus ingressos</h2>
+  {% for compra in compras %}
+    <section class="compra">
+      <header>
+        <strong>Compra #{{ compra.id_compra }}</strong>
+        <span>{{ compra.data_hora|data_hora_br }}</span>
+        <span>{{ compra.qtd_ingressos }} ingresso(s) · {{ compra.total|dinheiro }}</span>
+      </header>
+      {% for i in compra.ingressos %}
+        <div class="ingresso">
+          <strong>{{ i.filme }}</strong>
+          <span>{{ i.data_sessao|data_hora_br }}</span>
+          <span>Sala {{ i.sala }} · Cadeira {{ i.linha }}{{ i.coluna }}</span>
+          <span class="selo">{{ i.tipo }}</span>
+          <span>{{ i.preco|dinheiro }}</span>
+        </div>
+      {% endfor %}
+    </section>
+  {% else %}
+    <p>Você ainda não comprou nenhum ingresso. <a href="/">Ver filmes</a></p>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Cinema - Filmes{% endblock %}
+
+{% block conteudo %}
+  {# macro = "funcao" do template: desenha o cartao de um filme #}
+  {% macro cartao(f) %}
+    <a class="cartao-filme" href="/filme/{{ f.id_filme }}">
+      <img src="{{ f.capa }}" alt="Capa de {{ f.nome }}" loading="lazy" referrerpolicy="no-referrer">
+      <div class="cartao-info">
+        <strong>{{ f.nome }}</strong>
+        <span class="classificacao c-{{ f.classificacao }}">{{ f.classificacao }}</span>
+      </div>
+      {% if f.data_estreia %}
+        <small>Estreia em {{ f.data_estreia|data_br }}</small>
+      {% endif %}
+    </a>
+  {% endmacro %}
+
+  <h1>Em cartaz</h1>
+  <div class="grade-filmes">
+    {% for f in em_cartaz %}
+      {{ cartao(f) }}
+    {% else %}
+      <p>Nenhum filme em cartaz no momento.</p>
+    {% endfor %}
+  </div>
+
+  <h1>Em breve</h1>
+  <div class="grade-filmes">
+    {% for f in em_breve %}
+      {{ cartao(f) }}
+    {% else %}
+      <p>Nenhum lançamento previsto.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastro{% endblock %}
+
+{% block conteudo %}
+  <form class="formulario" method="post" action="/cadastro">
+    <h1>Criar conta</h1>
+    {% if erro %}<div class="aviso erro">{{ erro }}</div>{% endif %}
+
+    <label>Nome
+      <input type="text" name="nome" value="{{ form.nome }}" maxlength="100" required>
+    </label>
+    <label>E-mail
+      <input type="email" name="email" value="{{ form.email }}" maxlength="150" required>
+    </label>
+    <label>Senha (6 a 50 caracteres)
+      <input type="password" name="senha" minlength="6" maxlength="50" required>
+    </label>
+    <label>Telefone (opcional)
+      <input type="text" name="telefone" value="{{ form.telefone }}" maxlength="20">
+    </label>
+    <label>Data de nascimento
+      <input type="date" name="nascimento" value="{{ form.nascimento }}" required>
+    </label>
+
+    <button type="submit">Cadastrar</button>
+    <p>Já tem conta? <a href="/login">Entrar</a></p>
+  </form>
+{% endblock %}

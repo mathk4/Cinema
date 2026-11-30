@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titulo %}Escolher cadeiras - {{ sessao.filme }}{% endblock %}
+
+{% block conteudo %}
+  <a class="voltar" href="/filme/{{ sessao.id_filme }}">&larr; Voltar ao filme</a>
+  <h1>{{ sessao.filme }}</h1>
+  <p>
+    {{ sessao.data_hora|data_hora_br }} · Sala {{ sessao.sala }}
+    <span class="selo">{{ sessao.formato }}</span>
+    <span class="selo">{{ sessao.audio }}</span>
+  </p>
+
+  {# ---------- mapa de cadeiras ---------- #}
+  <div class="tela">TELA</div>
+  <div class="mapa">
+    {% for linha, assentos in fileiras.items() %}
+      <div class="fileira">
+        <span class="letra">{{ linha }}</span>
+        {% for a in assentos %}
+          {# status vem da view: "livre" ou "ocupado". Ocupadas ficam desativadas. #}
+          <button type="button"
+                  class="assento {{ a.status }}"
+                  data-id="{{ a.id_assento }}"
+                  data-nome="{{ a.linha }}{{ a.coluna }}"
+                  {% if a.status == 'ocupado' %}disabled{% endif %}>{{ a.coluna }}</button>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="legenda">
+    <span><i class="assento livre"></i> Livre</span>
+    <span><i class="assento selecionado"></i> Selecionada</span>
+    <span><i class="assento ocupado"></i> Ocupada</span>
+  </div>
+
+  {# ---------- ingressos escolhidos (preenchido pelo JavaScript) ---------- #}
+  <form id="painel" class="painel-compra" method="post"
+        action="/sessao/{{ sessao.id_sessao }}/comprar"
+        data-preco="{{ sessao.preco_base }}" data-maximo="{{ maximo }}">
+    <h2>Seus ingressos</h2>
+    <p id="vazio">Clique nas cadeiras livres para escolher (máximo {{ maximo }}).</p>
+    <div id="lista"></div>
+    <p class="total">Total: <strong id="total">R$ 0,00</strong></p>
+    <button id="btn-comprar" type="submit" disabled>Comprar</button>
+  </form>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/assentos.js"></script>
+{% endblock %}

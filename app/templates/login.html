@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar{% endblock %}
+
+{% block conteudo %}
+  <form class="formulario" method="post" action="/login">
+    <h1>Entrar</h1>
+    {% if erro %}<div class="aviso erro">{{ erro }}</div>{% endif %}
+
+    {# "proximo" lembra para qual pagina voltar depois do login #}
+    <input type="hidden" name="proximo" value="{{ proximo }}">
+
+    <label>E-mail
+      <input type="email" name="email" required>
+    </label>
+    <label>Senha
+      <input type="password" name="senha" required>
+    </label>
+
+    <button type="submit">Entrar</button>
+    <p>Ainda não tem conta? <a href="/cadastro">Cadastre-se</a></p>
+  </form>
+{% endblock %}
