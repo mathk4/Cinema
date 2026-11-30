@@ -1,5 +1,14 @@
 # Site do Cinema (FastAPI + MySQL)
 
+## Descrição
+Sistema de venda de ingressos de cinema, desenvolvido como trabalho acadêmico da disciplina de Banco de Dados. O foco do projeto é o banco de dados (MySQL): modelagem, normalização, procedures, triggers, views, índices e transações. O site em Python serve para mostrar o banco funcionando de verdade.
+
+Funcionalidades: cadastro e login, filmes em cartaz e em breve, horários por dia (2D, 3D, IMAX, dublado ou legendado), escolha de cadeiras em um mapa da sala, compra de ingressos (inteira ou meia) e perfil com o histórico de compras.
+
+Tecnologias: MySQL 8, Python, FastAPI, HTML e CSS.
+
+⚠️ Projeto sem fins comerciais. Os filmes, sinopses e capas são usados apenas como dados de exemplo e pertencem aos seus respectivos detentores de direitos. Nenhuma compra é real.
+
 ## Como rodar
 
 1. **Crie o banco**: execute o seu `docsDB/Criação do banco.sql` no MySQL (ele recria o banco do zero).
