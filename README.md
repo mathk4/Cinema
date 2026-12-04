@@ -19,7 +19,7 @@ Tecnologias: MySQL 8, Python, FastAPI, HTML e CSS.
    pip install -r requirements.txt
    ```
 3. **Configure o banco**: copie `.env.example` para `.env` e coloque a sua senha do MySQL.
-4. **Rode o site** (dentro da pasta `cinema_site`):
+4. **Rode o site** (dentro da pasta `Cinema`):
    ```
    uvicorn app.main:app --reload
    ```
